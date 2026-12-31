@@ -4,3 +4,14 @@
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding-block:36px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:490px){.shell{width:calc(100% - 24px)}.top nav{gap:8px;font-size:.84rem}.top{flex-wrap:wrap}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.controls input[type=range]{width:105px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.motion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.motion-ribbon{grid-column:1/-1}
+.motion-canvas{display:block;width:100%;aspect-ratio:16/10;border:1px solid var(--line);border-radius:12px;background:#0c0a18}
+.motion-ribbon .motion-canvas{aspect-ratio:3/1}
+#orbit-canvas,#physics-canvas{touch-action:none;cursor:grab}
+#orbit-canvas:active,#physics-canvas:active{cursor:grabbing}
+.motion-grid output{color:var(--accent);font-variant-numeric:tabular-nums}
+.motion-grid input[type=range]{width:108px}
+.motion-readout{margin:10px 0 0;font-size:.85rem}
+@media(max-width:760px){.motion-grid{grid-template-columns:1fr}.motion-ribbon .motion-canvas{aspect-ratio:2/1}}

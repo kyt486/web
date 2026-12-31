@@ -6,16 +6,37 @@
 <meta name="description" content="一个可以动手操作的网页交互实验室。">
 <title>交互实验室</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<script defer src='app.js'></script>
+<script defer src='motion.js'></script>
 </head>
 <body>
-<header class="shell top"><a class="brand" href="#home"><span>✦</span> 交互实验室</a><nav aria-label="主导航"><a href="#visual">视觉</a><a href="#tools">工具</a><a href="#components">组件</a></nav><button id="theme" class="icon" aria-pressed="false">切换主题</button></header>
+<header class="shell top"><a class="brand" href="#home"><span>✦</span> 交互实验室</a><nav aria-label="主导航"><a href="#visual">视觉</a><a href="#motion">动态实验</a><a href="#tools">工具</a><a href="#components">组件</a></nav><button id="theme" class="icon" aria-pressed="false">切换主题</button></header>
 <main id="home" class="shell">
 <section id="visual" class="hero">
-<div><p class="eyebrow">Canvas / 实时渲染</p><h1>交互<br><em>实验室</em></h1><p class="lead">拖动光场参数，画一笔，或者用键盘拨响合成器。</p><a class="button primary" href="#tools">探索实验 ↓</a></div>
+<div><p class="eyebrow">Canvas / 实时渲染</p><h1>交互<br><em>实验室</em></h1><p class="lead">拖动光场参数，画一笔，或者用键盘拨响合成器。</p><a class="button primary" href="#motion">探索实验 ↓</a></div>
 <div class="surface stage"><canvas id="particles" aria-label="随指针移动的粒子光场"></canvas><div class="controls"><label>粒子密度 <input id="density" type="range" min="20" max="160" value="86"></label><label>色相 <input id="hue" type="range" min="0" max="360" value="260"></label><button class="icon" id="pause" aria-pressed="false">暂停</button></div></div>
 </section>
-<section class="section" id="tools"><h2>动手试试</h2><div class="grid">
+<section class="section" id="motion">
+<h2>动态实验</h2>
+<div class="motion-grid">
+<article class="surface motion-orbit">
+<h3>3D 轨道</h3><p id="orbit-help">拖拽旋转，滚轮缩放。也可以聚焦画布，用方向键和 + / − 操作。</p>
+<canvas id="orbit-canvas" class="motion-canvas" tabindex="0" aria-label="可旋转的三维环面" aria-describedby="orbit-help"></canvas>
+<div class="controls"><label>显示模式<select id="orbit-mode"><option value="solid">实体</option><option value="wire">线框</option></select></label><label>缩放<input id="orbit-zoom" type="range" min="65" max="145" value="100"></label><button id="orbit-spin" class="icon" aria-pressed="false">自动旋转</button><button id="orbit-reset" class="icon">重置视角</button></div>
+</article>
+<article class="surface motion-physics">
+<h3>碰撞沙盒</h3><p>拖住球再松手，把它甩出去。点击空白处加球。</p>
+<canvas id="physics-canvas" class="motion-canvas" aria-label="弹球碰撞沙盒"></canvas>
+<div class="controls"><label>重力 <output id="gravity-value"></output><input id="gravity" type="range" min="0" max="1600" value="650" step="50"></label><label>弹性 <output id="bounce-value"></output><input id="bounce" type="range" min="10" max="100" value="88"></label><button id="physics-add" class="icon">加球</button><button id="physics-run" class="icon" aria-pressed="true">暂停</button><button id="physics-reset" class="icon">重置</button></div>
+<p id="physics-count" class="motion-readout" aria-live="polite"></p>
+</article>
+<article class="surface motion-ribbon">
+<h3>波形编织</h3><p>调节振幅、频率和相位差，观察同一组曲线如何形成不同图案。</p>
+<canvas id="ribbon-canvas" class="motion-canvas" aria-label="参数驱动的流动波纹"></canvas>
+<div class="controls"><label>振幅 <output id="amplitude-value"></output><input id="amplitude" type="range" min="8" max="85" value="42"></label><label>频率 <output id="frequency-value"></output><input id="frequency" type="range" min="1" max="7" value="3"></label><label>相位差 <output id="spread-value"></output><input id="spread" type="range" min="5" max="100" value="33"></label><label>速度 <output id="tempo-value"></output><input id="tempo" type="range" min="0" max="200" value="65"></label><button id="ribbon-run" class="icon" aria-pressed="true">暂停</button><button id="ribbon-preset" class="icon">切换预设</button></div>
+</article>
+</div></section>
+<section class='section' id='tools'><h2>动手试试</h2><div class="grid">
 <article class="surface wide"><h3>液态画板</h3><p>用鼠标、触控笔或手指绘制。</p><canvas id="paint" width="900" height="340" aria-label="自由绘画画板"></canvas><div class="controls"><label>画笔颜色<input id="ink" type="color" value="#a98aff"></label><label>粗细<input id="stroke" type="range" min="1" max="34" value="6"></label><button class="icon" id="undo">撤销</button><button class="icon" id="clear">清空</button><button class="icon" id="png">下载 PNG</button></div></article>
 <article class="surface"><h3>渐变发生器</h3><div id="gradient" class="gradient" aria-hidden="true"></div><div class="controls"><label>起点<input id="color-a" type="color" value="#7556ff"></label><label>终点<input id="color-b" type="color" value="#34f5ba"></label><label>角度<input id="angle" type="range" min="0" max="360" value="120"></label></div><output id="css-value"></output><div class="controls"><button class="icon" id="random">随机配色</button><button class="icon" id="copy-css">复制 CSS</button></div></article>
 <article class="surface"><h3>合成器</h3><p>点击琴键，或在琴键区域按 A–K。</p><label>波形<select id="wave"><option value="sine">正弦</option><option value="triangle">三角</option><option value="square">方波</option></select></label><div id="keys" class="keys"></div><p id="note" role="status">等待输入</p></article>
