@@ -3,50 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="体验网站制作案例：在线预约、商品选择、经营看板与项目需求单。">
-<title>造页工作室 · 把你的生意做成网站</title>
+<meta name="description" content="一个可以动手操作的网页交互实验室。">
+<title>交互实验室</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
 </head>
 <body>
-<header class="shell top"><a class="brand" href="#home"><span>✦</span> 造页工作室</a><nav aria-label="主导航"><a href="#demo">互动演示</a><a href="#services">服务范围</a><a class="pill" href="#project">定制我的网站 ↗</a></nav></header>
-<main id="home">
-<section class="shell hero">
-<div class="intro">
-<p class="eyebrow"><span></span> 网站设计与开发</p>
-<h1>让客户一打开，<br><em>就想继续逛。</em></h1>
-<p class="lead">从品牌主页到预约、商品展示和会员后台，把你每天重复做的事，变成客户打开网页就能完成的操作。</p>
-<div class="actions"><a class="button primary" href="#demo">亲手试一下 <span>↘</span></a><a class="button secondary" href="#project">生成项目需求单</a></div>
-</div>
-<div class="showcase" aria-hidden="true">
-<div class="browserbar"><i></i><i></i><i></i><span>经营概览 · 演示</span></div>
-<div class="showcase-body"><div class="overview"><div><small>本周网站表现</small><strong>1,286</strong><span>访客数 <b>↗ 24%</b></span></div><div class="orbit">✦</div></div>
-<div class="bars"><i style="--h:34%"></i><i style="--h:49%"></i><i style="--h:43%"></i><i style="--h:69%"></i><i style="--h:59%"></i><i style="--h:80%"></i><i style="--h:100%"></i></div>
-<div class="chart-label"><span>周一</span><span>周日</span></div>
-<div class="mini"><span><b>36</b> 预约请求</span><span><b>18</b> 商品订单</span></div></div>
-</div>
+<header class="shell top"><a class="brand" href="#home"><span>✦</span> 交互实验室</a><nav aria-label="主导航"><a href="#visual">视觉</a><a href="#tools">工具</a><a href="#components">组件</a></nav><button id="theme" class="icon" aria-pressed="false">切换主题</button></header>
+<main id="home" class="shell">
+<section id="visual" class="hero">
+<div><p class="eyebrow">Canvas / 实时渲染</p><h1>交互<br><em>实验室</em></h1><p class="lead">拖动光场参数，画一笔，或者用键盘拨响合成器。</p><a class="button primary" href="#tools">探索实验 ↓</a></div>
+<div class="surface stage"><canvas id="particles" aria-label="随指针移动的粒子光场"></canvas><div class="controls"><label>粒子密度 <input id="density" type="range" min="20" max="160" value="86"></label><label>色相 <input id="hue" type="range" min="0" max="360" value="260"></label><button class="icon" id="pause" aria-pressed="false">暂停</button></div></div>
 </section>
-<section class="band" id="demo"><div class="shell section">
-<div class="section-heading"><div><p class="eyebrow"><span></span> 互动演示</p><h2>客户怎么用，你先试。</h2></div><p>这里用的是演示数据。你可以放心点，操作只保存在当前浏览器。</p></div>
-<div class="demo">
-<div class="tabs" aria-label="选择演示">
-<button aria-pressed="true" data-tab="booking">◷ 在线预约</button><button aria-pressed="false" data-tab="shop">◇ 商品选购</button><button aria-pressed="false" data-tab="stats">▥ 经营看板</button>
-</div>
-<div class="panel" id="booking"><div><h3>一键预约，少来回发消息</h3><p>顾客选服务和时间，立即看到预约确认。</p></div><form id="booking-form" class="panel-form"><label>选择服务<select name="service"><option>品牌咨询</option><option>摄影体验</option><option>到店体验</option></select></label><label>预约日期<input type="date" name="date" required></label><label>预约时段<select name="time"><option>10:00</option><option>13:30</option><option>16:00</option></select></label><button class="button primary" type="submit">确认演示预约</button></form><p class="result" id="booking-result" role="status"></p></div>
-<div class="panel" id="shop" hidden><div><h3>把商品加进购物车</h3><p>即时计算数量与总价，可体验下单流程。</p></div><div class="products"><article><div class="product-art lilac">01</div><h4>品牌体验礼盒</h4><p>¥ 99</p><button class="button secondary" data-add="gift">加入购物车</button></article><article><div class="product-art mint">02</div><h4>创意工作坊</h4><p>¥ 159</p><button class="button secondary" data-add="class">加入购物车</button></article></div><div id="cart" aria-live="polite"></div><button class="button primary" id="checkout" disabled>模拟结算</button><p class="result" id="checkout-result" role="status"></p></div>
-<div class="panel" id="stats" hidden><div><h3>打开看板，生意进展一目了然</h3><p>切换时间范围，或查看你在本站刚完成的演示操作。</p></div><label class="period">时间范围<select id="period"><option value="7">近 7 天</option><option value="30">近 30 天</option></select></label><div class="kpis" id="kpis" aria-live="polite"></div><div class="bars detail-bars" id="detail-bars" aria-hidden="true"></div><p class="result" id="activity" role="status"></p></div>
-</div>
+<section class="section" id="tools"><h2>动手试试</h2><div class="grid">
+<article class="surface wide"><h3>液态画板</h3><p>用鼠标、触控笔或手指绘制。</p><canvas id="paint" width="900" height="340" aria-label="自由绘画画板"></canvas><div class="controls"><label>画笔颜色<input id="ink" type="color" value="#a98aff"></label><label>粗细<input id="stroke" type="range" min="1" max="34" value="6"></label><button class="icon" id="undo">撤销</button><button class="icon" id="clear">清空</button><button class="icon" id="png">下载 PNG</button></div></article>
+<article class="surface"><h3>渐变发生器</h3><div id="gradient" class="gradient" aria-hidden="true"></div><div class="controls"><label>起点<input id="color-a" type="color" value="#7556ff"></label><label>终点<input id="color-b" type="color" value="#34f5ba"></label><label>角度<input id="angle" type="range" min="0" max="360" value="120"></label></div><output id="css-value"></output><div class="controls"><button class="icon" id="random">随机配色</button><button class="icon" id="copy-css">复制 CSS</button></div></article>
+<article class="surface"><h3>合成器</h3><p>点击琴键，或在琴键区域按 A–K。</p><label>波形<select id="wave"><option value="sine">正弦</option><option value="triangle">三角</option><option value="square">方波</option></select></label><div id="keys" class="keys"></div><p id="note" role="status">等待输入</p></article>
+<article class="surface"><h3>信号采样</h3><p>切换信号类型，观察波形与采样值。</p><label>信号<select id="signal"><option value="wave">正弦波</option><option value="pulse">脉冲</option><option value="noise">噪声</option></select></label><svg id="chart" viewBox="0 0 420 120" role="img" aria-label="信号波形"><polyline id="plot" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><output id="stats"></output><button class="icon" id="csv">导出 CSV</button></article>
+<article class="surface"><h3>专注计时器</h3><label>计时分钟<input id="minutes" type="number" min="1" max="120" value="5"></label><output class="timer" id="timer">05:00</output><div class="controls"><button class="icon" id="start">开始</button><button class="icon" id="reset">重置</button></div></article>
 </div></section>
-<section class="shell section" id="services"><p class="eyebrow"><span></span> 服务范围</p><h2>先做今天用得上的。</h2><div class="services">
-<article><span>✦</span><h3>品牌展示</h3><p>把服务、案例和联系方式放在一个方便分享的页面里。</p></article>
-<article><span>◷</span><h3>预约与线索</h3><p>让客户选择时段、提交需求，你可以集中查看和跟进。</p></article>
-<article><span>▥</span><h3>会员与后台</h3><p>根据你的业务设计登录、权限、数据管理和经营看板。</p></article>
+<section class="section" id="components"><h2>组件试验台</h2><div class="grid">
+<article class="surface"><h3>筛选与排序</h3><label>名称搜索<input id="search" type="search" placeholder="例如：木星"></label><label>排列方式<select id="sort"><option value="near">距离由近到远</option><option value="far">距离由远到近</option></select></label><ul id="items" class="items" aria-live="polite"></ul></article>
+<article class="surface"><h3>折叠面板</h3><details open><summary>光场如何响应？</summary><p>指针会吸引附近的粒子。密度和色相由滑块实时控制。</p></details><details><summary>画板如何导出？</summary><p>用下载按钮把画布保存成 PNG，透明区域也会保留。</p></details><details><summary>数据去了哪里？</summary><p>一切在浏览器里运行。只有主题偏好会保存在本机。</p></details></article>
+<article class="surface"><h3>弹窗与反馈</h3><div class="controls"><button class="icon" id="open">打开弹窗</button><button class="icon" id="toast-button">触发提示</button></div><label>调节进度 <input id="progress-input" type="range" min="0" max="100" value="42"></label><progress id="progress" value="42" max="100" aria-label="组件演示进度"></progress><output id="percent">42%</output></article>
 </div></section>
-<section class="shell section project" id="project">
-<div><p class="eyebrow"><span></span> 开始一个项目</p><h2>把你的想法<br>变成需求单。</h2><p>选出最想解决的问题，生成一份可以转发的需求单，方便下一步沟通范围和报价。</p></div>
-<form id="project-form"><label>你的品牌或项目名称<input name="name" required maxlength="80" placeholder="例如：一间摄影工作室"></label><fieldset><legend>你想实现什么？</legend><div class="choices"><label><input type="checkbox" name="feature" value="品牌展示" checked> 品牌展示</label><label><input type="checkbox" name="feature" value="在线预约"> 在线预约</label><label><input type="checkbox" name="feature" value="商品展示"> 商品展示</label><label><input type="checkbox" name="feature" value="会员与后台"> 会员与后台</label><label><input type="checkbox" name="feature" value="多语言"> 多语言</label></div></fieldset><label>希望什么时候上线？<select name="timeline"><option>尽快上线</option><option>一个月内</option><option>时间可协商</option></select></label><label>其他需求<textarea name="notes" maxlength="500" rows="3" placeholder="例如：我已经有域名，希望手机端方便预约"></textarea></label><button class="button primary" type="submit">生成需求单 ↗</button><div id="brief" hidden><label>可复制的需求单<textarea id="brief-text" readonly rows="6"></textarea></label><div class="actions"><button type="button" class="button secondary" id="copy">复制</button><button type="button" class="button secondary" id="download">下载文本</button></div></div><p class="result" id="brief-status" role="status"></p></form>
-</section>
 </main>
-<footer class="shell footer"><a class="brand" href="#home"><span>✦</span> 造页工作室</a><a href="#home">返回顶部 ↑</a></footer>
+<dialog id="modal"><form method="dialog"><h2>弹窗实验</h2><p>可以按 Esc 或使用下方按钮关闭。</p><button class="button primary" autofocus>关闭</button></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer class="shell footer"><a href="#home">返回顶部 ↑</a></footer>
 </body>
 </html>

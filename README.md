@@ -1,41 +1,25 @@
-# 造页工作室网站
+# 交互实验室
 
-这是面向非技术客户的网页制作作品集和交互演示。线上地址是 [web.kyt486.com](https://web.kyt486.com/)，代码仓库是 [kyt486/web](https://github.com/kyt486/web)。页面品牌「造页工作室」可以在正式交付前换成实际名称。
+[线上站点](https://web.kyt486.com/) · [代码与发布记录](https://github.com/kyt486/web)
 
-## 接手先看这里
+这是一个纯前端交互展台。它包含 Canvas 粒子光场、自由画板、CSS 渐变、Web Audio 合成器、信号波形、计时器、搜索排序与原生界面组件。页面内容与功能均在浏览器中运行。
 
-| 文件 | 用途 |
-| --- | --- |
-| index.html | 首页文案、导航、演示和需求表单结构 |
-| style.css | 配色、排版、组件与手机端样式 |
-| app.js | 预约、购物车、统计切换、需求单复制和下载 |
-| CNAME | GitHub Pages 自定义域名，由 Pages 设置管理 |
-| README.md | 本说明 |
+## 预览和维护
 
-无框架、无外部依赖、无构建步骤。可直接用浏览器打开 index.html 预览。验证剪贴板或完整的线上体验时，使用本地 HTTP 预览，例如安装了 Python 后在仓库根目录运行：
+- index.html 定义演示区、可访问控件和组件语义。
+- style.css 定义响应式布局、明暗主题和组件样式。
+- app.js 按演示区组织事件与状态。主题偏好保存在 localStorage，绘画和其他实验状态在内存中处理。
+- CNAME 供 GitHub Pages 绑定域名使用。
 
-```sh
-python -m http.server 8000
-```
+没有构建步骤，也不用安装项目依赖。可直接打开 index.html。验证剪贴板功能时，在仓库根目录运行 python -m http.server 8000，然后访问 http://localhost:8000/。修改脚本后可用 node --check app.js 检查语法。
 
-预览地址为 http://localhost:8000/。
+## 发布与域名
 
-## 发布和域名
+GitHub Pages 从 main 分支根目录发布。在仓库的 Actions 中查看 pages build and deployment。自定义域名在 Settings → Pages 管理。Cloudflare 的 web 记录为指向 kyt486.github.io 的 CNAME，模式为仅 DNS。GitHub Pages 已启用强制 HTTPS。
 
-GitHub Pages 从 main 分支根目录发布。提交到 main 后，在仓库 Actions 页查看 pages build and deployment 的结果。自定义域名在 Settings → Pages 中管理。Cloudflare 中的 web 记录为 CNAME，目标 kyt486.github.io，代理状态为仅 DNS。Pages 已启用强制 HTTPS。
+## 发布检查
 
-站点不可用时，依次确认部署结果、Pages 绑定域名、DNS 解析和 HTTPS。新增演示可放在根目录下的独立目录，使用相对路径引用资源，并从首页补上入口。
-
-## 演示和正式上线
-
-- 预约和商品结算是体验流程，浏览器使用 localStorage 保存演示次数与购物车。清除站点存储会重置记录。应用不会保存预约日期、需求单或联系方式。
-- 经营看板包含预置统计，并单独显示当前浏览器的演示操作次数。
-- 需求单在本地生成，可复制和下载。正式接单前，替换工作室名称并添加业主确认的联系渠道。需要在线收件时，接入表单服务或后端并验证整条链路。
-- 正式的登录、权限、数据库、支付和预约冲突检测需要独立服务。密钥和客户资料不得放入公开仓库或静态文件。
-
-## 发布前检查
-
-1. 用桌面和手机宽度查看首页，确认按钮、导航和表单可以使用。
-2. 预约一次、模拟结算一次，切到经营看板核对记录。刷新后确认记录保留。
-3. 填写一份需求单，验证复制和下载的内容一致。
-4. 推送后访问线上地址，确认 HTTPS 和最新首页生效。
+1. 确认手机宽度下各卡片可操作，键盘可进入控件，系统减少动态效果时光场初始暂停。
+2. 测试画板绘画、撤销、清空和 PNG 下载。测试渐变预览、随机配色和复制。
+3. 聚焦琴键后测试键盘音符与波形切换，检查信号图、CSV 下载、计时和组件反馈。
+4. 推送后确认 Pages 部署成功，线上首页、CSS 和 JavaScript 为新版本。
